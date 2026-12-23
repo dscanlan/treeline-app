@@ -51,6 +51,7 @@ import { registerAgentSessionIpc } from './ipc/agent-session';
 import { broadcastTerminalStatus } from './ipc/terminal-status';
 import { getScreenshotId, runScreenshot } from './screenshot';
 import { setupAutoUpdater } from './updater';
+import { installRendererRecovery } from './renderer-recovery';
 import { isSafeExternalUrl } from './util/safe-url';
 import { listWorktreesIn } from './git';
 import { CliServer } from './cli-server';
@@ -159,6 +160,7 @@ function createMainWindow(backgroundColor = '#0e0f12'): BrowserWindow {
   });
 
   hardenWebviews(win);
+  installRendererRecovery(win, () => isQuitting);
 
   if (process.env['ELECTRON_RENDERER_URL']) {
     win.loadURL(process.env['ELECTRON_RENDERER_URL']);

@@ -544,6 +544,15 @@ a native `Notification` when the window is unfocused. Focusing a pane/tab clears
 its entry; **⌘⇧U** (`jumpToUnread` keybinding → menu → renderer) focuses the
 most-recently-unread pane.
 
+### Renderer crash recovery
+
+Electron keeps a window open when its renderer process dies, leaving it blank.
+`renderer-recovery.ts` listens for `render-process-gone`, logs the reason to
+`<userData>/logs/renderer.log`, and reloads. PTYs live in main, so the normal
+reload re-attach restores every terminal. More than three crashes in a minute
+prompt instead of reloading. Hangs are only logged, since a forced reload would
+discard unsaved edits.
+
 ### Quit
 
 1. `before-quit` fires.
@@ -681,6 +690,7 @@ src/
 │   ├── search.ts                # Pure ripgrep driver: searchContent + listFiles (parses rg --json).
 │   ├── rg-path.ts               # Resolve the rg binary (packaged Resources vs dev node_modules).
 │   ├── screenshot.ts             # Dev-only headless capture harness (TREELINE_SCREENSHOT_ID).
+│   ├── renderer-recovery.ts      # Reload + log when the window's renderer process dies.
 │   ├── updater.ts                # electron-updater: launch + 4 h checks; manual menu check.
 │   ├── ipc/                      # One handler module per domain.
 │   │   ├── repos.ts              # repos:list/add/remove/pickDirectory.

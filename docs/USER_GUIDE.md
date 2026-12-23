@@ -187,6 +187,10 @@ Notes:
   prompt. The **process and its state are intact** either way.
 - A reload keeps the background process alive. When that process *ends* — an
   auto-update relaunch or a reboot — see the next section.
+- If the window **crashes**, treeline reloads it for you in the same way. After
+  more than three crashes in a minute it asks before trying again. Unsaved edits
+  in the file editor are lost. To report a crash, include
+  `~/Library/Application Support/treeline-app/logs/renderer.log`.
 
 ---
 

@@ -263,6 +263,13 @@ and long-running commands keep running across the reload instead of being
 silently killed or stranded as invisible orphan shells. (Each surviving terminal
 returns as its own tab.)
 
+The same thing happens by itself if the window's renderer process **crashes**:
+treeline reloads it and re-adopts your terminals instead of leaving a blank
+window. If it crashes more than three times in a minute, treeline asks before
+trying again. Each crash is recorded in
+`~/Library/Application Support/treeline-app/logs/renderer.log`. Unsaved edits in
+the file editor don't survive a crash.
+
 A reload keeps the background *process* alive. A full restart that ends that
 process — an **auto-update relaunch** or a **reboot** — leaves no shells to
 re-adopt; that case is handled by
